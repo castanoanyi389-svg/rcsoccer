@@ -1,0 +1,24 @@
+#!/bin/sh
+set -e
+
+HOST=$1
+BASEDIR=$2
+NUM=$3
+
+teamname="MANESKIN"
+
+cd "$BASEDIR"
+
+options="--team-name $teamname --host $HOST --disable-file-log"
+
+case $NUM in
+    1)
+        ./main.bin $options --goalie > goalie.out 2>&1
+        ;;
+    12)
+        ./main.bin $options --coach > /dev/null 2>&1
+        ;;
+    *)
+        ./main.bin $options --player > /dev/null 2>&1
+        ;;
+esac
